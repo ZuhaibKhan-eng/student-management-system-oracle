@@ -1,7 +1,7 @@
 # Entity relationship diagram
 
 This diagram matches the tables in [02_create_tables.sql](../02_create_tables/02_create_tables.sql).
-GitHub draws it from the text below, so update it here whenever a table changes.
+GitHub draws it from the text below, so update it here whenever a table changes. [SMS_ERD_v3.png](SMS_ERD_v3.png) is a picture of the same diagram.
 
 ```mermaid
 erDiagram
@@ -96,4 +96,5 @@ erDiagram
 - A course belongs to one program, and its department is reached through that program.
 - A course can have no teacher. Deleting a teacher leaves the course unassigned.
 - An enrollment has at most one grade, because `GRADES.enrollment_id` is unique.
-- Attendance links to the student and course, not to the enrollment, so the tables alone don't stop attendance being recorded for a student who isn't enrolled.
+- Attendance links to the student and course, not to the enrollment, so the tables alone don't stop attendance being recorded for a student who isn't enrolled. The trigger in [module 12](../12_triggers/12_triggers.sql) does.
+- Module 12 also adds `GRADE_AUDIT`, a history table with no foreign keys, so it is not in the diagram.
