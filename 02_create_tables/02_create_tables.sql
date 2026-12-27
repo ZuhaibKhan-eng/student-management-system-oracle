@@ -21,7 +21,7 @@
 -- -----------------------------------------------------------------------------
 -- TABLE 1: DEPARTMENTS
 -- The root table. Everything in the university belongs to a department.
--- No foreign keys here — this is where the chain starts.
+-- No foreign keys here - this is where the chain starts.
 -- -----------------------------------------------------------------------------
 
 -- Sequence: generates dept_id values (100,105,110, ...)
@@ -65,11 +65,11 @@ CREATE SEQUENCE dept_seq
 
 CREATE TABLE PROGRAMS (
     program_id      NUMBER(5)       NOT NULL,
-    dept_id         NUMBER(5)       NOT NULL,       -- FK ? DEPARTMENTS: which dept runs this program
+    dept_id         NUMBER(5)       NOT NULL,       -- FK -> DEPARTMENTS: which dept runs this program
     program_name    VARCHAR2(150)   NOT NULL,       -- e.g. 'Bachelor of Science in Computer Science'
     program_code    VARCHAR2(20)    NOT NULL,       -- e.g. 'BSCS', 'MBA', 'BEE'
     degree_level    VARCHAR2(20)    NOT NULL,       -- 'Undergraduate' or 'Postgraduate'
-    duration_years  NUMBER(2,1)     NOT NULL,       -- e.g. 4, 2.5 — supports half-years
+    duration_years  NUMBER(2,1)     NOT NULL,       -- e.g. 4, 2.5 - supports half-years
     total_credits   NUMBER(5)       NOT NULL,       -- Total credit hours required to graduate
     
     CONSTRAINT pk_programs      PRIMARY KEY (program_id),
@@ -103,10 +103,10 @@ CREATE SEQUENCE teachers_seq
     
 CREATE TABLE TEACHERS (
     teacher_id      NUMBER(6)       NOT NULL,
-    dept_id         NUMBER(5)       NOT NULL,       -- FK ? DEPARTMENTS: their home department
+    dept_id         NUMBER(5)       NOT NULL,       -- FK -> DEPARTMENTS: their home department
     first_name      VARCHAR2(50)    NOT NULL,
     last_name       VARCHAR2(50)    NOT NULL,
-    email           VARCHAR2(100)   NOT NULL,       -- Must be unique — used for login/comms
+    email           VARCHAR2(100)   NOT NULL,       -- Must be unique - used for login/comms
     phone           VARCHAR2(15),                   -- Optional: not every teacher shares their number
     designation     VARCHAR2(50)    NOT NULL,       -- e.g. 'Lecturer', 'Assistant Professor', 'Professor'
     joining_date    DATE            NOT NULL,       -- When they joined the university
@@ -124,7 +124,7 @@ CREATE TABLE TEACHERS (
 
 COMMENT ON TABLE  TEACHERS              IS 'Faculty members; each belongs to one home department';
 COMMENT ON COLUMN TEACHERS.designation  IS 'Official academic rank at the university';
-COMMENT ON COLUMN TEACHERS.email        IS 'Unique — used as the teacher identifier in systems';
+COMMENT ON COLUMN TEACHERS.email        IS 'Unique - used as the teacher identifier in systems';
 --------------------------------------------------------------------------------
 -- TABLE 4: COURSES
 -- A course belongs to a program and is assigned to a teacher.
@@ -139,8 +139,8 @@ CREATE SEQUENCE courses_seq
     
     CREATE TABLE COURSES (
     course_id       NUMBER(6)       NOT NULL,
-    program_id      NUMBER(5)       NOT NULL,       -- FK ? PROGRAMS: which program this course belongs to
-    teacher_id      NUMBER(6),                      -- FK ? TEACHERS: who teaches it (NULL if unassigned yet)
+    program_id      NUMBER(5)       NOT NULL,       -- FK -> PROGRAMS: which program this course belongs to
+    teacher_id      NUMBER(6),                      -- FK -> TEACHERS: who teaches it (NULL if unassigned yet)
     course_name     VARCHAR2(100)   NOT NULL,       -- e.g. 'Object Oriented Programming'
     course_code     VARCHAR2(20)    NOT NULL,       -- e.g. 'CS301', 'EE201'
     credit_hours    NUMBER(2)       NOT NULL,       -- Typically 3 (theory) or 1-2 (lab)
@@ -149,7 +149,7 @@ CREATE SEQUENCE courses_seq
     CONSTRAINT pk_courses       PRIMARY KEY (course_id),
     CONSTRAINT uq_course_code   UNIQUE (course_code),
     
-    -- Credit hours should be between 1 and 4 — no 0 or 10 credit courses
+    -- Credit hours should be between 1 and 4 - no 0 or 10 credit courses
     CONSTRAINT chk_credit_hours CHECK (credit_hours BETWEEN 1 AND 4),
     
     CONSTRAINT fk_courses_program   FOREIGN KEY (program_id) REFERENCES PROGRAMS(program_id),
@@ -160,7 +160,7 @@ CREATE SEQUENCE courses_seq
 );
 
 COMMENT ON TABLE  COURSES               IS 'Course offerings linked to a program and a teacher';
-COMMENT ON COLUMN COURSES.teacher_id    IS 'Nullable — course can be unassigned if teacher leaves';
+COMMENT ON COLUMN COURSES.teacher_id    IS 'Nullable - course can be unassigned if teacher leaves';
 COMMENT ON COLUMN COURSES.semester      IS 'e.g. Spring 2024, Fall 2025';
 --------------------------------------------------------------------------------
 -- TABLE 5: STUDENTS
@@ -174,25 +174,25 @@ CREATE SEQUENCE students_seq
 
 CREATE TABLE STUDENTS (
     student_id          NUMBER(8)       NOT NULL,
-    program_id          NUMBER(5)       NOT NULL,       -- FK ? PROGRAMS: their degree program
+    program_id          NUMBER(5)       NOT NULL,       -- FK -> PROGRAMS: their degree program
     first_name          VARCHAR2(50)    NOT NULL,
     last_name           VARCHAR2(50)    NOT NULL,
     email               VARCHAR2(100)   NOT NULL,
     phone               VARCHAR2(15),
-    cnic                VARCHAR2(15),                   -- Pakistani national ID — optional for privacy
+    cnic                VARCHAR2(15),                   -- Pakistani national ID - optional for privacy
     date_of_birth       DATE,
     gender              VARCHAR2(10),
     admission_date      DATE            NOT NULL,
-    current_semester    NUMBER(2)       NOT NULL,       -- Which semester they are currently in (1–8 for UG)
+    current_semester    NUMBER(2)       NOT NULL,       -- Which semester they are currently in (1-8 for UG)
     status              VARCHAR2(20)    NOT NULL,       -- Active, Graduated, Dropped Out, On Leave
     
     CONSTRAINT pk_students      PRIMARY KEY (student_id),
     CONSTRAINT uq_student_email UNIQUE (email),
     
-    -- Gender values only (NULL allowed — not mandatory to disclose)
+    -- Gender values only (NULL allowed - not mandatory to disclose)
     CONSTRAINT chk_gender CHECK (gender IN ('Male', 'Female', 'Other') OR gender IS NULL),
     
-    -- Current semester should be a valid number (1–12 covers even long programs)
+    -- Current semester should be a valid number (1-12 covers even long programs)
     CONSTRAINT chk_semester CHECK (current_semester BETWEEN 1 AND 12),
     
     -- Status must be one of the defined lifecycle states
@@ -204,7 +204,7 @@ CREATE TABLE STUDENTS (
 );
 
 COMMENT ON TABLE  STUDENTS                  IS 'University students; each enrolled in one program';
-COMMENT ON COLUMN STUDENTS.cnic             IS 'Pakistani CNIC — optional, stored for official records only';
+COMMENT ON COLUMN STUDENTS.cnic             IS 'Pakistani CNIC - optional, stored for official records only';
 COMMENT ON COLUMN STUDENTS.current_semester IS 'Semester the student is currently studying in';
 COMMENT ON COLUMN STUDENTS.status          IS 'Lifecycle: Active, Graduated, Dropped Out, On Leave, Suspended';
 --------------------------------------------------------------------------------
@@ -220,8 +220,8 @@ COMMENT ON COLUMN STUDENTS.status          IS 'Lifecycle: Active, Graduated, Dro
     
  CREATE TABLE ENROLLMENTS (
     enrollment_id       NUMBER(10)      NOT NULL,
-    student_id          NUMBER(8)       NOT NULL,       -- FK ? STUDENTS
-    course_id           NUMBER(6)       NOT NULL,       -- FK ? COURSES
+    student_id          NUMBER(8)       NOT NULL,       -- FK -> STUDENTS
+    course_id           NUMBER(6)       NOT NULL,       -- FK -> COURSES
     enrollment_date     DATE            NOT NULL,       -- When they enrolled
     enrollment_status   VARCHAR2(20)    NOT NULL,       -- Enrolled, Dropped, Completed
     
@@ -247,7 +247,7 @@ COMMENT ON COLUMN STUDENTS.status          IS 'Lifecycle: Active, Graduated, Dro
 -- Stores the final grade for each enrollment.
 -- Linked to ENROLLMENTS (not directly to student/course) because a grade
 -- only makes sense in the context of a specific enrollment.
--- Design note: one row per enrollment — final grade only, not per-assessment.
+-- Design note: one row per enrollment - final grade only, not per-assessment.
 
  CREATE SEQUENCE grades_seq
     START WITH 1
@@ -257,7 +257,7 @@ COMMENT ON COLUMN STUDENTS.status          IS 'Lifecycle: Active, Graduated, Dro
 
  CREATE TABLE GRADES (
     grade_id        NUMBER(10)      NOT NULL,
-    enrollment_id   NUMBER(10)      NOT NULL,       -- FK ? ENROLLMENTS (unique: one grade per enrollment)
+    enrollment_id   NUMBER(10)      NOT NULL,       -- FK -> ENROLLMENTS (unique: one grade per enrollment)
     marks_obtained  NUMBER(5,2),                    -- Out of 100, supports decimals e.g. 87.50
     grade_letter    VARCHAR2(5),                    -- A+, A, B+, B, C, D, F
     grade_points    NUMBER(3,2),                    -- GPA points e.g. 4.0, 3.7, 3.3
@@ -266,7 +266,7 @@ COMMENT ON COLUMN STUDENTS.status          IS 'Lifecycle: Active, Graduated, Dro
     
     CONSTRAINT pk_grades            PRIMARY KEY (grade_id),
     
-    -- One grade per enrollment only — enforced by unique constraint
+    -- One grade per enrollment only - enforced by unique constraint
     CONSTRAINT uq_grade_enrollment  UNIQUE (enrollment_id),
     
     -- Marks must be between 0 and 100
@@ -287,12 +287,12 @@ COMMENT ON COLUMN STUDENTS.status          IS 'Lifecycle: Active, Graduated, Dro
 
 COMMENT ON TABLE  GRADES                IS 'Final grade per enrollment; one row per student-course pairing';
 COMMENT ON COLUMN GRADES.grade_letter   IS 'A+ to F; W=Withdrawn, I=Incomplete';
-COMMENT ON COLUMN GRADES.grade_points   IS 'GPA scale 0.0–4.0';
+COMMENT ON COLUMN GRADES.grade_points   IS 'GPA scale 0.0-4.0';
 --------------------------------------------------------------------------------
 -- TABLE 8: ATTENDANCE
 -- Tracks daily attendance per student per course.
 -- Design note: ATTENDANCE links directly to student_id + course_id
--- (not to enrollment_id like GRADES does). This is a deliberate simplification —
+-- (not to enrollment_id like GRADES does). This is a deliberate simplification -
 -- it keeps attendance recording straightforward and avoids a join through ENROLLMENTS
 -- for every attendance entry. The tradeoff: we don't enforce that the student
 -- is actually enrolled (that would need a trigger or application logic).
@@ -305,8 +305,8 @@ CREATE SEQUENCE attendance_seq
 
  CREATE TABLE ATTENDANCE (
     attendance_id       NUMBER(12)      NOT NULL,
-    student_id          NUMBER(8)       NOT NULL,       -- FK ? STUDENTS
-    course_id           NUMBER(6)       NOT NULL,       -- FK ? COURSES
+    student_id          NUMBER(8)       NOT NULL,       -- FK -> STUDENTS
+    course_id           NUMBER(6)       NOT NULL,       -- FK -> COURSES
     attendance_date     DATE            NOT NULL,       -- The specific class date
     status              VARCHAR2(10)    NOT NULL,       -- Present, Absent, Late
     remarks             VARCHAR2(200),                  -- Optional: reason for absence etc.
@@ -326,7 +326,7 @@ CREATE SEQUENCE attendance_seq
 
 COMMENT ON TABLE  ATTENDANCE                IS 'Daily attendance per student per course';
 COMMENT ON COLUMN ATTENDANCE.status         IS 'Present, Absent, Late, or Excused';
-COMMENT ON COLUMN ATTENDANCE.attendance_date IS 'The actual class date — one row per student per date per course';
+COMMENT ON COLUMN ATTENDANCE.attendance_date IS 'The actual class date - one row per student per date per course';
 --------------------------------------------------------------------------------
 -- VERIFICATION: Run these after creation to confirm all objects exist
 
@@ -345,7 +345,7 @@ COMMENT ON COLUMN ATTENDANCE.attendance_date IS 'The actual class date — one row
  ------------------------------------------------------------------------------------------------------------
  -------------------------------------------------------------------------------------------------------------
  -- END OF MODULE 02
--- Next: Module 03 — INSERT data using sequence_name.NEXTVALg
+-- Next: Module 03 - INSERT data using sequence_name.NEXTVAL
 
 
 

@@ -1,5 +1,5 @@
 -------------------------------------------------------------------------------------
---Module 06: Aggregates — Concept Overview
+--Module 06: Aggregates - Concept Overview
 /*Aggregate functions collapse multiple rows into a single summary value. The core ones in Oracle:
 Function
 Purpose
@@ -12,14 +12,14 @@ Number of rows / non-null values
 --MIN(col) / MAX(col)
 --Smallest / largest value
 
-GROUP BY — Groups rows that share a value in one or more columns, so aggregate functions run per group instead of over the whole table. 
+GROUP BY - Groups rows that share a value in one or more columns, so aggregate functions run per group instead of over the whole table. 
 E.g., "average grade per course" needs GROUP BY course_id.
 Golden rule: every column in your SELECT list must either be in the GROUP BY clause, or be wrapped in an aggregate function. 
 Oracle will throw ORA-00979: not a GROUP BY expression if you break this.
-HAVING — Filters groups after aggregation, whereas WHERE filters rows before aggregation.
-Classic mistake: trying to write WHERE COUNT(*) > 5 — that's invalid. It has to be HAVING COUNT(*) > 5.
+HAVING - Filters groups after aggregation, whereas WHERE filters rows before aggregation.
+Classic mistake: trying to write WHERE COUNT(*) > 5 - that's invalid. It has to be HAVING COUNT(*) > 5.
 Quick mental model:
-FROM/JOIN ? WHERE (filter rows) ? GROUP BY (group rows) ? HAVING (filter groups) ? SELECT ? ORDER BY
+FROM/JOIN -> WHERE (filter rows) -> GROUP BY (group rows) -> HAVING (filter groups) -> SELECT -> ORDER BY
 */
 -------------------------------------------------------------------------------------------
 --Batch 1: Basic Aggregates (COUNT, SUM, AVG, MIN, MAX)
@@ -74,8 +74,8 @@ FROM/JOIN ? WHERE (filter rows) ? GROUP BY (group rows) ? HAVING (filter groups)
   having avg(g.marks_obtained) > 70;   
 -------------------------------------------------------------------------------------------------
 --Task 02:
---Count the number of students enrolled per program (via STUDENTS ? PROGRAMS)
---showing program_id and student count, but only for programs with 
+--Count the number of students enrolled per program (via STUDENTS -> PROGRAMS)
+--showing program_id and student count, but only for programs with more than 4 students.
  select p.program_id, count(s.student_id)
  from  students s
  join programs p 
@@ -127,7 +127,7 @@ FROM/JOIN ? WHERE (filter rows) ? GROUP BY (group rows) ? HAVING (filter groups)
   having avg(g.marks_obtained) > 60 ;
 ---------------------------------------------------------------------------------------
 --Task 02:
---Find the number of students per department (via STUDENTS ? PROGRAMS ? DEPARTMENTS), ordered by count descending.
+--Find the number of students per department (via STUDENTS -> PROGRAMS -> DEPARTMENTS), ordered by count descending.
   select d.dept_id,count(s.student_id) as number_of_student
   from students s
   join programs p
@@ -145,7 +145,7 @@ FROM/JOIN ? WHERE (filter rows) ? GROUP BY (group rows) ? HAVING (filter groups)
   from courses c
   join  enrollments e
   on c.course_id = e.course_id
-  join grades g
+  left join grades g   -- LEFT JOIN keeps enrollments that have no grade yet
   on e.enrollment_id = g.enrollment_id
   group by c.course_id,c.course_name
   having count(e.enrollment_id) >= 3;
@@ -172,7 +172,7 @@ FROM/JOIN ? WHERE (filter rows) ? GROUP BY (group rows) ? HAVING (filter groups)
 -------------------------------------------------------------------------------------------
 --Task 01:
 --Find courses where the average marks is below the overall average marks across all courses 
---(hint: you'll need a subquery here — it's okay if this one is tricky, we'll cover subqueries properly in Module 07, just give it a shot).
+--(hint: you'll need a subquery here - it's okay if this one is tricky, we'll cover subqueries properly in Module 07, just give it a shot).
   select c.course_id,c.course_name,avg(g.marks_obtained) as avg_marks
   from courses c
   join enrollments e
@@ -183,7 +183,7 @@ FROM/JOIN ? WHERE (filter rows) ? GROUP BY (group rows) ? HAVING (filter groups)
   having avg(g.marks_obtained) < (select avg(marks_obtained) from grades);
 ----------------------------------------------------------------------------------------------
 --Task 02:
---Count how many students have enrollment_status = 'Active' per course, only showing courses with more than 5 active enrollments.
+--Count how many students have enrollment_status = 'Enrolled' per course, only showing courses with more than 2 active enrollments.
   select c.course_id,count(e.enrollment_id) as active_count
   from courses c
   join enrollments e
@@ -217,7 +217,7 @@ FROM/JOIN ? WHERE (filter rows) ? GROUP BY (group rows) ? HAVING (filter groups)
              / count(a.attendance_id) * 100, 2) < 75 ;
 --------------------------------------------------------------------------------------------------
 --Task 05:
---Write a query that shows, for each course, the course name, total enrollments, average marks, and highest mark — all in one result set.
+--Write a query that shows, for each course, the course name, total enrollments, average marks, and highest mark - all in one result set.
   select c.course_id,c.course_name,
   count(e.enrollment_id) as total_enrollment,
   avg(g.marks_obtained) as avg_marks,
@@ -225,7 +225,7 @@ FROM/JOIN ? WHERE (filter rows) ? GROUP BY (group rows) ? HAVING (filter groups)
   from courses c
   join enrollments e
   on c.course_id = e.course_id
-  join grades g
+  left join grades g   -- LEFT JOIN keeps enrollments that have no grade yet
   on e.enrollment_id = g.enrollment_id
   group by c.course_id,c.course_name;
 ----------------------------------------------------------------------------------------------------
