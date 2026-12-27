@@ -23,7 +23,7 @@
  select course_name,credit_hours from courses;
 ---------------------------------------------------------------------------------
 --Batch 2: Column Aliases (AS)
---Aliases rename columns in your output — useful for readability, especially with abbreviated column names.
+--Aliases rename columns in your output - useful for readability, especially with abbreviated column names.
 ---------------------------------------------------------------------------------
 --Task 1
 --Select first_name and last_name from STUDENTS, aliasing them as "First Name" and "Last Name".
@@ -56,9 +56,9 @@
 --
 ---------------------------------------------------------------------------------
 --Task 1
---Select all students from STUDENTS where the PROGRAM_ID equals a specific department (pick any real PROGRAM_ID value from your data).
+--Select all students from STUDENTS where the PROGRAM_ID is 506 (BS Software Engineering).
  select * from students
- where program_id = 520;
+ where program_id = 506;
 ---------------------------------------------------------------------------------
 --Task 2
 --Select all courses from COURSES where credit_hours is greater than 3.
@@ -66,9 +66,9 @@
  where credit_hours > 3;
 ---------------------------------------------------------------------------------
 --  Task 3
---–Select all teachers from TEACHERS where last_name is exactly 'Khan' (or pick a –surname you know exists in your data).
+--Select all teachers from TEACHERS where last_name is exactly 'Khan' (or pick a surname you know exists in your data).
  select * from teachers
- where last_name like 'Khan%' ;
+ where last_name = 'Khan';
 --------------------------------------------------------------------------------
 --  Task 4
 --  Select all students from STUDENTS where email is not null.
@@ -94,9 +94,9 @@
 ----------------------------------------------------------------------------------------
 --Task 1
 --Using And with  where clause
--- Select from  students table  where PROGRAM_ID = 520 AND email IS NOT NULL.
+-- Select from  students table  where PROGRAM_ID = 506 AND email IS NOT NULL.
  select * from students 
- where program_id =520 and email is not null;
+ where program_id = 506 and email is not null;
 --------------------------------------------------------------------------------------
 --Task 2
 --using or with where clause
@@ -110,14 +110,14 @@
     where last_name in ('Hussain','Noor','Tariq');
 -------------------------------------------------------------------------------------
 --Task 4
---Select all students from STUDENTS where PROGRAM_ID is NOT IN (520, 540,546 program ID).
+--Select all students from STUDENTS where PROGRAM_ID is NOT IN (506, 526, 532).
    select * from students
-   where program_id  not in (520,540,546);
+   where program_id  not in (506,526,532);
 --------------------------------------------------------------------------------------
 --Task 5
 -- Select all courses from COURSES where credit_hours is NOT BETWEEN 2 and 4.
    select * from courses
-   where credit_hours not between 3 and 4;
+   where credit_hours not between 2 and 4;
 ----------------------------------------------------------------------------------------
 --Task 6
 -- Select all teachers from TEACHERS where LAST_NAME is NOT LIKE 'Khan%'.
@@ -140,12 +140,12 @@
 --Task 3
 -- Select all teachers from TEACHERS, ordered by last_name ascending, then first_name ascending (multi-column sort).
    select * from teachers
-   order by last_name asc,first_name desc;
+   order by last_name asc,first_name asc;
 ---------------------------------------------------------------------------------
 --Task 4
--- Select all students from STUDENTS where PROGRAM_ID = 520, ordered by first_name.
+-- Select all students from STUDENTS where PROGRAM_ID = 506, ordered by first_name.
    select * from students 
-   where program_id = 520
+   where program_id = 506
    order by first_name asc;
 ----------------------------------------------------------------------------------
 --Task 5
@@ -177,7 +177,7 @@
    fetch first 3 rows only;
 -------------------------------------------------------------------------------------
 --Task 5
--- Select all distinct dept_name values from TEACHERS joined conceptually — actually, hold on: since TEACHERS likely has a dept_id not dept_name, just do: select all distinct dept_id values from TEACHERS.
+-- Select all distinct dept_id values from TEACHERS.
   select distinct dept_id
   from teachers;
 ------------------------------------------------------------------------------------
